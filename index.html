@@ -627,6 +627,156 @@
         .hero-visual:hover img {
             transform: scale(1);
         }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        #keunggulan,
+        #menu,
+        #info {
+            scroll-margin-top: 90px;
+        }
+
+        /* =========================
+   DARK MODE
+========================= */
+
+        :root[data-theme="dark"] {
+            color-scheme: dark;
+
+            --bg-cream: #211A16;
+            --bg-card: #30251F;
+            --brown-dark: #F8EBDD;
+            --brown-mid: #E7C8A9;
+            --red-accent: #F07845;
+            --yellow-gold: #EBAE42;
+            --orange-mentai: #FF9459;
+            --text-muted: #C4AC98;
+
+            --wa-green: #25D366;
+            --wa-green-hover: #1EBE5D;
+
+            --shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Background dan teks */
+
+        body {
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        header {
+            transition: background 0.3s ease;
+        }
+
+        :root[data-theme="dark"] header {
+            background: rgba(33, 26, 22, 0.94);
+            border-bottom-color: rgba(255, 255, 255, 0.12);
+        }
+
+        /* Menu cards */
+
+        :root[data-theme="dark"] .menu-card,
+        :root[data-theme="dark"] .order-box,
+        :root[data-theme="dark"] .info-card {
+            background: var(--bg-card);
+        }
+
+        :root[data-theme="dark"] .menu-tag {
+            background: #493126;
+            color: #FFAD7D;
+        }
+
+        :root[data-theme="dark"] .menu-footer {
+            border-top-color: #554237;
+        }
+
+        :root[data-theme="dark"] .qty-control {
+            background: #211A16;
+            border-color: #554237;
+        }
+
+        :root[data-theme="dark"] .qty-btn {
+            background: #EBAE42;
+            color: #211A16;
+        }
+
+        :root[data-theme="dark"] .total-row {
+            border-top-color: #554237;
+        }
+
+        :root[data-theme="dark"] .order-box {
+            border-color: #EBAE42;
+        }
+
+        /* Input dan form */
+
+        :root[data-theme="dark"] .form-group input,
+        :root[data-theme="dark"] .form-group select,
+        :root[data-theme="dark"] .form-group textarea {
+            background: #211A16;
+            color: #F8EBDD;
+            border-color: #554237;
+        }
+
+        :root[data-theme="dark"] .form-group input::placeholder,
+        :root[data-theme="dark"] .form-group textarea::placeholder {
+            color: #A38A76;
+        }
+
+        :root[data-theme="dark"] .form-group select option {
+            background: #30251F;
+            color: #F8EBDD;
+        }
+
+        /* Logo modal */
+
+        :root[data-theme="dark"] .logo-modal-content {
+            background: #30251F;
+        }
+
+        :root[data-theme="dark"] .logo-modal-close {
+            color: #F8EBDD;
+        }
+
+        /* Theme toggle button */
+
+        .theme-toggle {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            border: 2px solid #DECBB8;
+            background: var(--bg-card);
+            color: var(--brown-dark);
+            font-size: 1.3rem;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            transition: all 0.25s ease;
+            flex-shrink: 0;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(15deg) scale(1.08);
+            border-color: var(--yellow-gold);
+        }
+
+        :root[data-theme="dark"] .theme-toggle {
+            border-color: #554237;
+        }
+
+        /* Responsive navbar */
+
+        @media (max-width: 860px) {
+            header {
+                gap: 12px;
+            }
+
+            .logo-text {
+                font-size: 1rem;
+            }
+        }
     </style>
 </head>
 
@@ -648,6 +798,12 @@
             <a href="#info">Info & Kemasan</a>
             <a href="#menu" class="btn btn-primary" style="padding: 8px 18px; font-size: 0.9rem;">Pesan Sekarang</a>
         </nav>
+
+        <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" aria-label="Aktifkan dark mode"
+            title="Ganti tema">
+            🌙
+        </button>
+
     </header>
 
     <!-- Hero Section -->
@@ -963,6 +1119,43 @@ Terima kasih!`;
         function closeLogoModal() {
             document.getElementById("logoModal").classList.remove("active");
         }
+
+// =========================
+// DARK MODE SYSTEM
+// =========================
+
+const themeToggle = document.getElementById("themeToggle");
+
+// Ambil tema yang pernah disimpan
+const savedTheme = localStorage.getItem("chapleng-theme") || "light";
+
+// Terapkan tema
+function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+
+    themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+
+    themeToggle.setAttribute(
+        "aria-label",
+        theme === "dark" ? "Aktifkan light mode" : "Aktifkan dark mode"
+    );
+
+    localStorage.setItem("chapleng-theme", theme);
+}
+
+// Tombol untuk mengganti tema
+function toggleTheme() {
+    const currentTheme =
+        document.documentElement.getAttribute("data-theme");
+
+    const newTheme = currentTheme === "dark" ? "light" : "dark";
+
+    applyTheme(newTheme);
+}
+
+// Terapkan tema saat halaman pertama kali dibuka
+applyTheme(savedTheme);
+
     </script>
 </body>
 
