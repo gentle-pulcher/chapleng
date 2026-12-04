@@ -470,12 +470,24 @@
             gap: 24px;
         }
 
+
         .info-card {
             background: var(--bg-card);
             padding: 24px;
             border-radius: 20px;
             box-shadow: var(--shadow);
+
+            /* Hover animation */
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
         }
+
+        .info-card:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 18px 35px rgba(78, 42, 20, 0.16);
+            border-color: var(--yellow-gold);
+        }
+
 
         .info-card h3 {
             margin-bottom: 10px;
@@ -925,9 +937,10 @@
             <div class="info-card">
                 <h3>📱 Hubungi Kami</h3>
                 <p>
-                    <strong>WhatsApp:</strong> 0813-6204-1625<br />
+                    <strong>WhatsApp:</strong> 0821-3679-4755<br />
                     <strong>Instagram:</strong> @mentai_chapleng<br />
-                    <strong>TikTok:</strong> @chapleng.dimsum
+                    <strong>TikTok:</strong> @dimsummentai_chapleng
+                    <strong>Facebook:</strong> Dimsum Mentai Chap-Leng<br />
                 </p>
             </div>
         </div>
@@ -941,7 +954,8 @@
             <a href="https://wa.me/6282136794755" target="_blank">WhatsApp: 0821 3679 4755</a>
             <a href="https://instagram.com/mentai_chapleng" target="_blank">IG: @mentai_chapleng</a>
             <a href="https://tiktok.com/@dimsummentai_chapleng" target="_blank">TikTok: @dimsummentai_chapleng</a>
-            <a href="https://www.facebook.com/profile.php?id=61597010768170&name=xhp_nt__fb__action__open_user" target="_blank">Facebook: Dimsum Mentai Chap-Leng</a>
+            <a href="https://www.facebook.com/profile.php?id=61597010768170&name=xhp_nt__fb__action__open_user"
+                target="_blank">Facebook: Dimsum Mentai Chap-Leng</a>
         </div>
         <p style="font-size: 0.82rem; opacity: 0.75; margin-top: 12px;">
             &copy; 2026 Dimsum Mentai Chap-Leng. All rights reserved.
@@ -1121,41 +1135,41 @@ Terima kasih!`;
             document.getElementById("logoModal").classList.remove("active");
         }
 
-// =========================
-// DARK MODE SYSTEM
-// =========================
+        // =========================
+        // DARK MODE SYSTEM
+        // =========================
 
-const themeToggle = document.getElementById("themeToggle");
+        const themeToggle = document.getElementById("themeToggle");
 
-// Ambil tema yang pernah disimpan
-const savedTheme = localStorage.getItem("chapleng-theme") || "light";
+        // Ambil tema yang pernah disimpan
+        const savedTheme = localStorage.getItem("chapleng-theme") || "light";
 
-// Terapkan tema
-function applyTheme(theme) {
-    document.documentElement.setAttribute("data-theme", theme);
+        // Terapkan tema
+        function applyTheme(theme) {
+            document.documentElement.setAttribute("data-theme", theme);
 
-    themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
+            themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
 
-    themeToggle.setAttribute(
-        "aria-label",
-        theme === "dark" ? "Aktifkan light mode" : "Aktifkan dark mode"
-    );
+            themeToggle.setAttribute(
+                "aria-label",
+                theme === "dark" ? "Aktifkan light mode" : "Aktifkan dark mode"
+            );
 
-    localStorage.setItem("chapleng-theme", theme);
-}
+            localStorage.setItem("chapleng-theme", theme);
+        }
 
-// Tombol untuk mengganti tema
-function toggleTheme() {
-    const currentTheme =
-        document.documentElement.getAttribute("data-theme");
+        // Tombol untuk mengganti tema
+        function toggleTheme() {
+            const currentTheme =
+                document.documentElement.getAttribute("data-theme");
 
-    const newTheme = currentTheme === "dark" ? "light" : "dark";
+            const newTheme = currentTheme === "dark" ? "light" : "dark";
 
-    applyTheme(newTheme);
-}
+            applyTheme(newTheme);
+        }
 
-// Terapkan tema saat halaman pertama kali dibuka
-applyTheme(savedTheme);
+        // Terapkan tema saat halaman pertama kali dibuka
+        applyTheme(savedTheme);
 
     </script>
 </body>
