@@ -789,6 +789,36 @@
                 font-size: 1rem;
             }
         }
+
+        .btn-catalog {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+
+            width: 100%;
+            padding: 10px;
+
+            margin-bottom: 16px;
+
+            background: var(--bg-cream);
+            color: var(--brown-dark);
+
+            border: 1.5px solid var(--yellow-gold);
+            border-radius: 10px;
+
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-decoration: none;
+
+            transition: all 0.25s ease;
+        }
+
+        .btn-catalog:hover {
+            background: var(--yellow-gold);
+            color: #4E2A14;
+            transform: translateY(-2px);
+        }
     </style>
 </head>
 
@@ -892,7 +922,7 @@
 
                 <div class="form-group">
                     <label for="custName">Nama Pemesan *</label>
-                    <input type="text" id="custName" placeholder="Contoh: Hanif" required />
+                    <input type="text" id="custName" placeholder="Contoh: GentlePulcher" required />
                 </div>
 
                 <div class="form-group">
@@ -906,7 +936,7 @@
                 <div class="form-group">
                     <label for="custNote">Catatan (Level Pedas / Alamat)</label>
                     <textarea id="custNote" rows="2"
-                        placeholder="Contoh: Tambah saus pedas / Kirim ke kelas XI RPL 2"></textarea>
+                        placeholder="Contoh: Kirim ke kelas XI RPL 2"></textarea>
                 </div>
 
                 <button onclick="checkoutWA()" class="btn btn-wa" style="width: 100%;">
@@ -970,36 +1000,23 @@
     <script>
         // Nomor WhatsApp resmi dari materi promosi (0813 6204 1625 -> format 62)
         const WA_NUMBER = "6282136794755";
+        const CATALOG_URL = "https://wa.me/c/6282136794755";
 
         // Data Menu Dimsum Mentai Chap-Leng
         const menus = [
             {
-                id: "hemat",
-                tag: "PALING LARIS",
-                name: "Paket Hemat (Isi 2)",
-                desc: "2 pcs dimsum ayam lembut dengan topping saus mentai creamy & taburan nori.",
+                id: "original",
+                tag: "BEST SELLER",
+                name: "Dimsum Mentai Original",
+                desc: "3 pcs dimsum ayam lembut dengan saus mentai creamy gurih dan taburan nori.",
                 price: 7000
             },
             {
-                id: "reguler",
-                tag: "FAVORIT",
-                name: "Paket Reguler (Isi 3)",
-                desc: "3 pcs dimsum mentai torch spesial disajikan hangat, pas untuk porsi pribadi.",
-                price: 10000
-            },
-            {
-                id: "puas",
-                tag: "BOX KRAFT",
-                name: "Paket Puas (Isi 4)",
-                desc: "4 pcs dimsum mentai lumer dalam kemasan box kraft eksklusif Chap-Leng.",
-                price: 13000
-            },
-            {
-                id: "ramean",
-                tag: "SHARING",
-                name: "Paket Ramean (Isi 6)",
-                desc: "6 pcs dimsum mentai full topping dengan ekstra saus pedas/mayo terpisah.",
-                price: 19000
+                id: "chili",
+                tag: "SPICY FAVORITE",
+                name: "Dimsum Mentai Chili Oil",
+                desc: "3 pcs dimsum ayam lembut dengan saus mentai creamy dan tambahan chili oil pedas gurih.",
+                price: 8000
             }
         ];
 
@@ -1012,22 +1029,39 @@
         function renderMenu() {
             const container = document.getElementById("menuContainer");
             container.innerHTML = menus.map(item => `
-        <div class="menu-card">
-          <div>
+    <div class="menu-card">
+        <div>
             <span class="menu-tag">${item.tag}</span>
             <h3>${item.name}</h3>
             <p>${item.desc}</p>
-          </div>
-          <div class="menu-footer">
-            <span class="menu-price">${formatRupiah(item.price)}</span>
-            <div class="qty-control">
-              <button class="qty-btn" onclick="updateQty('${item.id}', -1)">-</button>
-              <span class="qty-val" id="qty-${item.id}">${cart[item.id] || 0}</span>
-              <button class="qty-btn" onclick="updateQty('${item.id}', 1)">+</button>
-            </div>
-          </div>
+
+            <a href="${CATALOG_URL}"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn-catalog">
+                🛍️ Lihat Katalog
+            </a>
         </div>
-      `).join("");
+
+        <div class="menu-footer">
+            <span class="menu-price">
+                ${formatRupiah(item.price)}
+            </span>
+
+            <div class="qty-control">
+                <button class="qty-btn"
+                    onclick="updateQty('${item.id}', -1)">-</button>
+
+                <span class="qty-val" id="qty-${item.id}">
+                    ${cart[item.id] || 0}
+                </span>
+
+                <button class="qty-btn"
+                    onclick="updateQty('${item.id}', 1)">+</button>
+            </div>
+        </div>
+    </div>
+`).join("");
         }
 
         function updateQty(id, delta) {
