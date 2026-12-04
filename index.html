@@ -1126,7 +1126,7 @@
             }).join("\n");
 
             const message =
-                `Halo *Dimsum Mentai Chap-Leng*! Saya mau pesan:
+                `Halo Dimsum Mentai Chap-Leng! Saya mau pesan:
 
 *Detail Pesanan:*
 ${orderLines}
@@ -1145,7 +1145,7 @@ Terima kasih!`;
         // Redirect cepat dari tombol Hero / Floating WA
         function quickOrderWA() {
             const template =
-                `Halo *Dimsum Mentai Chap-Leng*! Saya tertarik pesan Dimsum Mentai-nya. Boleh info menu yang ready hari ini?`;
+                `Halo Dimsum Mentai Chap-Leng! Saya tertarik pesan Dimsum Mentai-nya. Boleh info menu yang ready hari ini?`;
             const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(template)}`;
             window.open(url, "_blank");
         }
